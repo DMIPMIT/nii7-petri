@@ -1,0 +1,25 @@
+[Unit]
+Description=NII-7 PETRI Colonies
+After=local-fs.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/nii7-colonies-v3
+Environment=PYTHONPATH=/home/pi/nii7-colonies-v3/vendor
+Environment=NII7_STATE=/home/pi/nii7-colonies-v3/world.json
+Environment=NII7_SHARED_STATE_DIR=/home/pi/nii7
+Environment=NII7_FRAME_SECONDS=180
+Environment=NII7_FULL_REFRESH_SECONDS=900
+Environment=NII7_REFRESH_MODE=fast
+Environment=NII7_BLACK_PRIME=1
+Environment=NII7_EPD_MODULE=epd7in5_V2
+Environment=NII7_VFLIP=1
+Environment=NII7_WEATHER_ENABLED=1
+EnvironmentFile=-/home/pi/.config/nii7/jev.env
+ExecStart=/home/pi/nii7/.venv/bin/python -m nii7.main --hardware --colonies
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

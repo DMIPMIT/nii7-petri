@@ -1,0 +1,34 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+
+# Simulation state and service logs
+world*.json
+world*.tmp
+world*.corrupt
+weather-cache*
+jev-ledger*
+*.log
+*.jsonl
+
+# Local credentials and service environment
+.env
+.env.*
+*.env
+*.env.*
+*.key
+*.pem
+!deploy/jev.env.example
+
+# Generated frames, camera photos and release backups
+*.png
+*.jpg
+*.jpeg
+*.gif
+!docs/colonies.gif
+*.tgz
+*.tar.gz
